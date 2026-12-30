@@ -80,7 +80,7 @@
   </div>
 
 <script>
-const MONTHS = [{"key": "2026-04", "label": "4月", "pending": false, "src": "agent-dashboard-reports/2026-04.html"}, {"key": "2026-05", "label": "5月", "pending": false, "src": "agent-dashboard-reports/2026-05.html"}, {"key": "2026-06", "label": "6月", "pending": false, "src": "agent-dashboard-reports/2026-06.html"}, {"key": "2026-H1", "label": "半年度", "pending": false, "src": "agent-dashboard-reports/2026-H1.html"}, {"key": "2026-07", "label": "7月", "pending": false, "src": "agent-dashboard-reports/2026-07.html"}, {"key": "2026-H1-07", "label": "半年度（4-7月）", "pending": false, "src": "agent-dashboard-reports/2026-H1-07.html"}, {"key": "2026-08", "label": "8月", "pending": false, "src": "agent-dashboard-reports/2026-08.html"}, {"key": "2026-09", "label": "9月", "pending": false, "src": "agent-dashboard-reports/2026-09.html"}, {"key": "2026-10", "label": "10月", "pending": false, "src": "agent-dashboard-reports/2026-10.html"}, {"key": "2026-11", "label": "11月", "pending": false, "src": "agent-dashboard-reports/2026-11.html"}];
+const MONTHS = [{"key":"2026-04","label":"4月","pending":false,"src":"agent-dashboard-reports/2026-04.html"},{"key":"2026-05","label":"5月","pending":false,"src":"agent-dashboard-reports/2026-05.html"},{"key":"2026-06","label":"6月","pending":false,"src":"agent-dashboard-reports/2026-06.html"},{"key":"2026-H1","label":"半年度","pending":false,"src":"agent-dashboard-reports/2026-H1.html"},{"key":"2026-07","label":"7月","pending":false,"src":"agent-dashboard-reports/2026-07.html"},{"key":"2026-H1-07","label":"半年度（4-7月）","pending":false,"src":"agent-dashboard-reports/2026-H1-07.html"},{"key":"2026-08","label":"8月","pending":false,"src":"agent-dashboard-reports/2026-08.html"},{"key":"2026-09","label":"9月","pending":false,"src":"agent-dashboard-reports/2026-09.html"},{"key":"2026-10","label":"10月","pending":false,"src":"agent-dashboard-reports/2026-10.html"},{"key":"2026-11","label":"11月","pending":false,"src":"agent-dashboard-reports/2026-11.html"},{"key":"2026-09-11","label":"会议汇报（9—11月）","pending":false,"src":"agent-dashboard-reports/2026-09-11.html"}];
 const selEl    = document.getElementById('monthSel');
 const curEl    = document.getElementById('curMonth');
 const viewer   = document.getElementById('viewer');
@@ -120,6 +120,9 @@ selEl.addEventListener('change', ()=> showMonth(+selEl.value));
 // 默认：上次选择或最新月份
 let start = MONTHS.length - 1;
 try{ const s = localStorage.getItem('agent_dash_month'); if(s!==null && MONTHS[+s]) start = +s; }catch(e){}
+const reportKey = new URLSearchParams(location.search).get('report');
+const reportIndex = MONTHS.findIndex(m => m.key === reportKey);
+if (reportIndex >= 0) start = reportIndex;
 selEl.value = String(start);
 showMonth(start);
 </script>
